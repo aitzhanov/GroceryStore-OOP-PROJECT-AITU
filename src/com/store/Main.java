@@ -31,9 +31,9 @@ public class Main {
         System.out.println();
 
 
-        products.add(new Product(1, "Bread", 200, 15));
-        products.add(new Product(2, "Milk", 500, 12));
-        products.add(new Product(3, "Eggs", 900, 20));
+        products.add(new Product(1, "Soap", 500, 20));
+        products.add(new FreshProduct(2, "Milk", 500, 10, 2, true));
+        products.add(new FrozenProduct(3, "Ice Cream", 900, 15, -18, true));
 
         customers.add(new Customer(101, "Connor", "connor@gmail.com", 5000));
         customers.add(new Customer(102, "Jane", "jane@gmail.com", 3000));
@@ -49,30 +49,29 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    addProduct();
+                    addParentProduct();          // ✅ Add Parent Object
                     pause();
                     break;
                 case 2:
-                    viewAllProducts();
+                    addFreshProduct();
                     pause();
                     break;
                 case 3:
-                    addCustomer();
+                    addFrozenProduct();
                     pause();
                     break;
                 case 4:
-                    viewAllCustomers();
+                    viewAllProducts();
                     pause();
                     break;
                 case 5:
-                    addSale();
+                    demonstratePolymorphism();
                     pause();
                     break;
                 case 6:
-                    viewAllSales();
+                    viewFrozenProductsOnly();
                     pause();
                     break;
-
                 case 0:
                     System.out.println("\nThank you for using Grocery Store System 👋");
                     break;
@@ -86,15 +85,15 @@ public class Main {
     }
 
     private static void displayMenu() {
-        System.out.println("========================================");
+        System.out.println("\n========================================");
         System.out.println("        GROCERY STORE SYSTEM");
         System.out.println("========================================");
-        System.out.println("1. Add Product");
-        System.out.println("2. View All Products");
-        System.out.println("3. Add Customer");
-        System.out.println("4. View All Customers");
-        System.out.println("5. Add Order");
-        System.out.println("6. View All Orders");
+        System.out.println("1. Add Product (Parent)");
+        System.out.println("2. Add Fresh Product");
+        System.out.println("3. Add Frozen Product");
+        System.out.println("4. View All Products (Polymorphic)");
+        System.out.println("5. Demonstrate Polymorphism");
+        System.out.println("6. View Frozen Products Only");
         System.out.println("0. Exit");
         System.out.println("========================================");
         System.out.print("Enter your choice: ");
@@ -123,6 +122,96 @@ public class Main {
         products.add(product);
 
         System.out.println("\nProduct added successfully! ✅");
+    }
+
+    private static void addParentProduct() {
+        System.out.println("\n--- ADD PRODUCT (PARENT) ---");
+
+        System.out.print("ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Price: ");
+        double price = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Quantity: ");
+        int quantity = scanner.nextInt();
+        scanner.nextLine();
+
+        products.add(new Product(id, name, price, quantity));
+        System.out.println("Parent product added ✅");
+    }
+
+    private static void addFreshProduct() {
+        System.out.println("\n--- ADD FRESH PRODUCT ---");
+
+        System.out.print("ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Price: ");
+        double price = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Quantity: ");
+        int quantity = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Expiration days: ");
+        int expirationDays = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Requires refrigeration (true/false): ");
+        boolean fridge = scanner.nextBoolean();
+        scanner.nextLine();
+
+        products.add(new FreshProduct(
+                id, name, price, quantity,
+                expirationDays, fridge
+        ));
+
+        System.out.println("Fresh product added ✅");
+    }
+
+    private static void addFrozenProduct() {
+        System.out.println("\n--- ADD FROZEN PRODUCT ---");
+
+        System.out.print("ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Price: ");
+        double price = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Quantity: ");
+        int quantity = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Storage temperature: ");
+        double temp = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Needs freezer (true/false): ");
+        boolean freezer = scanner.nextBoolean();
+        scanner.nextLine();
+
+        products.add(new FrozenProduct(
+                id, name, price, quantity,
+                temp, freezer
+        ));
+
+        System.out.println("Frozen product added ✅");
     }
 
     private static void viewAllProducts() {
@@ -268,6 +357,35 @@ public class Main {
             System.out.println("----------------------------------------");
         }
     }
+
+    private static void demonstratePolymorphism() {
+        System.out.println("\n=== POLYMORPHISM DEMO ===");
+
+        for (Product p : products) {
+            System.out.println(p.getDescription());
+            System.out.println("Final price: " + p.calculateFinalPrice());
+            System.out.println("----------------------------------------");
+        }
+    }
+
+    private static void viewFrozenProductsOnly() {
+        System.out.println("\n=== FROZEN PRODUCTS ONLY ===");
+
+        for (Product p : products) {
+
+            if (p instanceof FrozenProduct) {
+
+                FrozenProduct fp = (FrozenProduct) p;
+
+                System.out.println(fp.getDescription());
+                if (fp.requiresFreezer()) {
+                    System.out.println("⚠ Must be stored in freezer!");
+                }
+                System.out.println("----------------------------------------");
+            }
+        }
+    }
+
     private static void pause() {
         System.out.println("\nPress Enter to continue...");
         scanner.nextLine();

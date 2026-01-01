@@ -3,10 +3,10 @@ package com.store;
 public class Product {
 
 
-    private int id;
-    private String name;
-    private double price;
-    private int quantity;
+    protected int id;
+    protected String name;
+    protected double price;
+    protected int quantity;
 
 
     public Product () {
@@ -49,7 +49,7 @@ public class Product {
         }
     }
     public void setName (String name) {
-        if (name != null && name.trim().isEmpty()) {
+        if (name != null && !name.trim().isEmpty()) {
             this.name = name;
         }
         else {
@@ -90,6 +90,15 @@ public class Product {
             System.out.println("Warning: Invalid stock reduction amount");
             return false;
         }
+    }
+
+
+    public double calculateFinalPrice() {
+        return price;
+    }
+
+    public String getDescription() {
+        return name + " - " + price + " KZT";
     }
 
 
