@@ -10,18 +10,18 @@ public class Customer {
 
 
     public Customer() {
-        this.id = 0;
-        this.name = "Unknown";
-        this.email = "Unknown";
-        this.balance = 0.0;
+        setId (0);
+        setName ("Unknown");
+        setEmail ("Unknown");
+        setBalance (0.0);
     }
 
 
     public Customer (int id, String name, String email, double balance) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.balance = balance;
+        setId (id);
+        setName (name);
+        setEmail (email);
+        setBalance (balance);
     }
 
 
@@ -40,21 +40,47 @@ public class Customer {
 
 
     public void setId(int id) {
-        this.id = id;
+        if (id >= 0) {
+            this.id = id;
+        }
+        else {
+            System.out.println("Warning: Id cannot be negative! Setting to 0.");
+            this.id = 0;
+        }
     }
     public void setName(String name) {
-        this.name = name;
+        if (name != null && name.trim().isEmpty()) {
+            this.name = name;
+        }
+        else {
+            System.out.println("Warning: Name cannot be empty.");
+        }
     }
     public void setEmail(String email) {
-        this.email = email;
+        if (email != null && email.trim().isEmpty()) {
+            this.email = email;
+        }
+        else {
+            System.out.println("Warning: Email cannot be empty.");
+        }
     }
     public void setBalance(double balance) {
-        this.balance = balance;
+        if (balance >= 0) {
+            this.balance = balance;
+        }
+        else {
+            System.out.println("Warning: Balance cannot be negative! Setting to 0.");
+            this.balance = 0;
+        }
     }
 
 
     public boolean canAfford (double amount) {
-        return balance >= amount;
+          if (amount < 0) {
+              System.out.println("Warning: Invalid amount.");
+              return false;
+          }
+          return balance >= amount;
     }
 
 

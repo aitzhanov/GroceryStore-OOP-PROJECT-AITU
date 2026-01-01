@@ -10,18 +10,18 @@ public class Product {
 
 
     public Product () {
-        this.id = 0;
-        this.name = "Unknown";
-        this.price = 0.0;
-        this.quantity = 0;
+        setId (0);
+        setName ("Unknown");
+        setPrice (0.0);
+        setQuantity (0);
     }
 
 
     public Product (int id, String name, double price, int quantity) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.quantity = quantity;
+        setId (id);
+        setName (name);
+        setPrice (price);
+        setQuantity (quantity);
     }
 
 
@@ -40,16 +40,39 @@ public class Product {
 
 
     public void setId(int id) {
-        this.id = id;
+        if (id >= 0) {
+            this.id = id;
+        }
+        else {
+            System.out.println("Warning: Id cannot be negative! Setting to 0.");
+            this.id = 0;
+        }
     }
     public void setName (String name) {
-        this.name = name;
+        if (name != null && name.trim().isEmpty()) {
+            this.name = name;
+        }
+        else {
+            System.out.println("Warning: Name cannot be empty.");
+        }
     }
     public void setPrice (double price) {
-        this.price = price;
+        if (price >= 0) {
+            this.price = price;
+        }
+        else {
+            System.out.println("Warning: Price cannot be negative! Setting to 0.");
+            this.price = 0;
+        }
     }
     public void setQuantity (int quantity) {
-        this.quantity = quantity;
+        if (quantity >= 0) {
+            this.quantity = quantity;
+        }
+        else {
+            System.out.println("Warning: Quantity cannot be negative! Setting to 0.");
+            this.quantity = 0;
+        }
     }
 
 
@@ -59,11 +82,14 @@ public class Product {
 
 
     public boolean reduceStock (int amount) {
-        if (amount <= quantity) {
+        if (amount > 0 && amount <= quantity) {
             quantity -= amount;
             return true;
         }
-        return false;
+        else {
+            System.out.println("Warning: Invalid stock reduction amount");
+            return false;
+        }
     }
 
 
